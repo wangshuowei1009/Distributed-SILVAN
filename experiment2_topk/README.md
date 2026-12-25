@@ -1,3 +1,5 @@
-# Experiment 2 — Top-k
+# 実験②：Top-k ノードの抽出
 
-Compare the same exact reference models with the final proposed empirical-variance early-stopping method. Output actual overlap and modeled messages. A failed trigger is not a valid stop, even if the diagnostic checkpoint has a high overlap. Run `python -m experiment2_topk.run --help` for all settings. See the root README for real and synthetic network commands.
+実験①と同じ2種類の厳密 BC 通信モデルを基準として、経験分散に基づく提案 Top-k 早期終了手法を比較する。実測集合一致率（Hit@k）とモデル上の Message 数を出力する。停止条件を満たさない場合は、参考として記録した検査点の一致率が高くても、成功した停止結果とはみなさない。
+
+パラメータ一覧は `python -m experiment2_topk.run --help` で確認できる。実ネットワークおよび合成ネットワークでの実行コマンドは、リポジトリの [README](../README.md) を参照されたい。
