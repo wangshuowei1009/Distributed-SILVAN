@@ -1,8 +1,8 @@
-# Input datasets
+# 入力データセット
 
-The input archives are **not experiment results**. They contain the exact graph snapshots and offline BC reference vectors used in the experiments, in dense zero-based IDs. The original study uses the undirected, unweighted largest connected component, with self loops and duplicate undirected edges removed.
+収録したアーカイブは**実験結果ではなく入力データ**である。実験で使用したグラフのスナップショットと、事後評価用の厳密 BC ベクトルを収録している。ノード ID は0始まりの連続した整数である。元の実験では、自己ループおよび重複する無向辺を除去し、無向・重みなしグラフの最大連結成分を使用している。
 
-| Real graph | n | m |
+| 実ネットワーク | ノード数 n | 辺数 m |
 |---|---:|---:|
 | URV | 1,133 | 5,451 |
 | ca-GrQc | 4,158 | 13,422 |
@@ -11,18 +11,18 @@ The input archives are **not experiment results**. They contain the exact graph 
 | ca-CondMat | 21,363 | 91,286 |
 | email-Enron | 33,696 | 180,811 |
 
-The five ca-* and email-Enron names refer to the Stanford Network Analysis Project (SNAP) collections (<https://snap.stanford.edu/data/>). URV is the archived university email network. The snapshots are copied from the author's existing research files; original distributor license notices were not retained in that archive. Verify dataset redistribution terms and obtain any required permissions before publicly redistributing the snapshot. No names, email messages or identifying metadata are included; only indexed graph edges and numerical BC values.
+4種類の ca-* と email-Enron は Stanford Network Analysis Project（SNAP）のデータセットである（<https://snap.stanford.edu/data/>）。URV は保存済みの大学内メールネットワークである。スナップショットは著者の既存の研究ファイルから取得したものであり、元の配布元のライセンス表示は当該アーカイブに保存されていなかった。スナップショットの公開再配布に際しては、元のデータセットの再配布条件を確認し、必要に応じて許可を得ること。氏名、メール本文、個人を特定できるメタデータは含まれていない。収録内容はインデックス化されたグラフの辺と数値化された BC 値のみである。
 
-- `.graph`: text with first line `n m`, followed by m undirected edge pairs, one per line.
-- `.truth`: little-endian float64 normalized exact BC, indexed by the same vertex ID. Read only for post-run evaluation.
-- `metadata.csv`: graph size, offline-known diameter, generation group and seed, or prescribed connector k.
-- `real.zip`: 12 input files for six real graphs.
-- `synthetic.zip`: 208 input files for 104 synthetic graphs.
-- `.cache/`: temporary extracted input files (not tracked).
+- `.graph`：テキスト形式。1行目は `n m`、以降の m 行には無向辺の端点のペアを1行につき1組記載する。
+- `.truth`：正規化された厳密 BC。リトルエンディアンの float64 形式で、グラフと同一のノード ID でインデックス化されている。実行後の事後評価にのみ使用する。
+- `metadata.csv`：グラフの規模、事前に算出した直径、生成グループと乱数シード、または接続構造で事前指定した k。
+- `real.zip`：6種類の実ネットワークに対応する12個の入力ファイル。
+- `synthetic.zip`：104種類の合成ネットワークに対応する208個の入力ファイル。
+- `.cache/`：一時的な入力ファイルの展開先（Git の管理対象外）。
 
-## Regenerating synthetic graphs
+## 合成ネットワークの再生成
 
-The files below reproduce the original generation jobs and independently recompute exact BC, writing to `datasets/generated/`. This is optional and may be slow; supplied snapshots are the default reproduction inputs.
+以下のコードは元のグラフ生成処理を再実行し、厳密 BC を独立に再計算する。出力先は `datasets/generated/` である。この処理は任意であり、時間を要する場合がある。通常の再現実験では収録済みのスナップショットを使用する。
 
 ```bash
 python -m datasets.generators.generate_networks
@@ -31,4 +31,4 @@ python -m datasets.generators.generate_holdout
 python -m datasets.generators.generate_connector
 ```
 
-The four scripts generate 40 initial discovery, 16 follow-up discovery, 24 holdout and 24 controlled connector graphs, respectively. Use the preserved seeds in each generator. Floating-point precision and dependency versions can affect exact near-ties. The recorded BC snapshots are supplied for identical evaluation.
+それぞれ、初期探索用40グラフ、追加探索用16グラフ、独立検証用24グラフ、接続構造の制御実験用24グラフを生成する。各生成コードに保存された乱数シードを使用すること。浮動小数点の精度と依存ライブラリのバージョンによって、BC がほぼ同値のノードの順位が変化する可能性がある。同一条件で評価できるように、元の厳密 BC のスナップショットを収録している。
