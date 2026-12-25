@@ -1,3 +1,5 @@
-# Experiment 1 — All-node BC
+# 実験①：全ノードの BC 計算
 
-Compare the full-send Distance-vector and optimized Brandes core Message models with Distributed SILVAN at absolute error epsilon = 0.005 and 0.05, delta = 0.05. No true BC values determine the stop. See the root README for commands and result fields.
+全量送信型 Distance-vector と通信最適化 Brandes の主要通信量モデルを基準として、Distributed SILVAN の Message 数を比較する。許容絶対誤差は ε = 0.005、0.05 とし、δ = 0.05 に固定する。厳密 BC は停止判定に使用せず、事後評価にのみ用いる。
+
+実行コマンドおよび出力ファイルの詳細は、リポジトリの [README](../README.md) を参照されたい。
